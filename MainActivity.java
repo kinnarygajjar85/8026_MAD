@@ -1,11 +1,12 @@
-package com.example.myapplication;
+package com.example.prg10_11;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
-import android.widget.EditText;
+import android.widget.CompoundButton;
+import android.widget.ImageButton;
+import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ToggleButton;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,37 +15,34 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+    ToggleButton tb;
+    TextView tbResult;
+    ImageButton imgBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        EditText username=findViewById(R.id.textusername);
-        EditText password=findViewById(R.id.textpassword);
-        Button login=findViewById(R.id.btnlogin);
-
-        login.setOnClickListener(new View.OnClickListener() {
+        tb = findViewById(R.id.toggleButton);
+        tb.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
-            public void onClick(View v) {
-                String user=username.getText().toString();
-                String pass=password.getText().toString();
-
-                if(user.equals("admin") && pass.equals("1234")){
-
-                    Intent intent=new Intent(MainActivity.this,p6_WelcomeScreen.class);
-                    intent.putExtra("username",user);
-                    intent.putExtra("password",pass);
-                    startActivity(intent);
-
-                } else{
-                    Toast.makeText(MainActivity.this,"username and password incorrect!",
-                            Toast.LENGTH_LONG).show();
-
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                tbResult = findViewById(R.id.txtTBResult);
+                if(isChecked){
+                    tbResult.setText("Result : ON");
+                }else{
+                    tbResult.setText("Result : OFF");
                 }
             }
         });
-
+        imgBtn = findViewById(R.id.imgBtn);
+        imgBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(MainActivity.this,"image button clicked",Toast.LENGTH_LONG).show();
+            }
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
